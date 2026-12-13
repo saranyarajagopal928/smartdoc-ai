@@ -4,187 +4,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartDoc AI | All-in-One Document Tools</title>
 <meta name="description" content="SmartDoc AI - PDF, Word, Excel, PowerPoint, Image and AI document tools.">
+<title>SmartDoc AI | All-in-One Document Tools</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f8fc;color:#202536}
-header{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;box-shadow:0 2px 12px #0000000c}
-.logo{font-size:25px;font-weight:bold;color:#5145cd}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:#333;text-decoration:none;font-weight:600}
-.hero{text-align:center;padding:65px 18px 45px;background:linear-gradient(135deg,#eeedff,#f5f8ff)}
-.hero h1{font-size:38px;color:#29245e;margin-bottom:15px}
-.hero p{font-size:17px;color:#555;line-height:1.6}
-.offer{margin:25px auto;padding:16px;background:#fff2d8;color:#805000;border-radius:12px;max-width:650px;font-weight:bold}
-.container{max-width:1100px;margin:auto;padding:35px 18px}
-h2{text-align:center;margin-bottom:12px;font-size:28px}
-.subtitle{text-align:center;color:#666;margin-bottom:28px}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px}
-.category{background:white;border:1px solid #e8e8f0;border-radius:15px;padding:25px 12px;text-align:center;cursor:pointer;box-shadow:0 3px 12px #00000008}
-.category:hover{transform:translateY(-3px);border-color:#7669e8}
-.category .emoji{font-size:35px;margin-bottom:12px}
-.category h3{font-size:17px}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:25px}
-.tool{background:white;padding:19px;border:1px solid #e5e5ee;border-radius:12px;cursor:pointer;text-align:left;font-size:15px;font-weight:600}
-.tool:hover{border-color:#6558d8;background:#f7f6ff}
-.page{display:none}
-.page.active{display:block}
-.back{border:0;background:#e9e7ff;color:#4538b5;padding:11px 18px;border-radius:8px;margin-bottom:20px;cursor:pointer}
-.upload-area{background:white;border:2px dashed #aaa;border-radius:14px;padding:30px;text-align:center;margin:20px 0}
-.upload-area input{margin-top:15px;max-width:100%}
-.primary{background:#5145cd;color:white;border:0;padding:13px 22px;border-radius:9px;cursor:pointer;font-weight:bold}
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
-.price{background:white;border:1px solid #e5e5ee;border-radius:14px;padding:22px;text-align:center}
-.price strong{font-size:28px;color:#5145cd;display:block;margin:12px}
-footer{text-align:center;padding:30px;color:#777;background:white;margin-top:40px}
-@media(max-width:600px){.hero h1{font-size:29px}header{justify-content:center}nav{justify-content:center}}
+:root{--ink:#202536;--muted:#687083;--brand:#5145cd;--brand2:#7669e8;--bg:#f7f8fc;--line:#e6e8f0;--white:#fff;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:#fff;padding:16px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 2px 12px #0000000b;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:800;color:var(--brand);cursor:pointer}nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:#34394a;text-decoration:none;font-weight:700}
+.hero{text-align:center;padding:58px 18px 42px;background:linear-gradient(135deg,#eeedff,#f5f8ff)}.hero h1{font-size:clamp(28px,5vw,43px);margin:0 0 14px;color:#29245e}.hero p{color:#555;line-height:1.6;margin:0}
+.offer{max-width:680px;margin:22px auto 0;padding:15px;border-radius:12px;background:#fff2d8;color:#805000;font-weight:700;line-height:1.5}
+.wrap{max-width:1120px;margin:auto;padding:34px 18px}.section-title{text-align:center;margin:0 0 9px;font-size:28px}.sub{text-align:center;color:var(--muted);margin:0 0 25px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}.category,.tool-card,.price-card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #00000008}
+.category{padding:24px 12px;text-align:center;cursor:pointer}.category:hover,.tool-card:hover{border-color:var(--brand2);transform:translateY(-2px)}.emoji{font-size:34px;margin-bottom:10px}.category h3{margin:0 0 7px}.category p{color:var(--muted);margin:0;font-size:13px}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.tool-card{padding:17px;text-align:left;font-weight:700;color:var(--ink);width:100%}.tool-card span{color:var(--brand);margin-right:8px}
+.page{display:none}.page.active{display:block}.btn{border:0;border-radius:9px;padding:12px 18px;background:var(--brand);color:white;font-weight:700}.btn.secondary{background:#ebe9ff;color:#4538b5}.btn:disabled{opacity:.5;cursor:not-allowed}
+.back{margin-bottom:20px}.tool-panel{max-width:760px;margin:20px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.drop{border:2px dashed #b9bbca;border-radius:13px;padding:25px;text-align:center;margin:17px 0;background:#fbfbff}.drop input{display:block;margin:15px auto 0;max-width:100%}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.controls label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}.controls input,.controls select,.controls textarea{padding:10px;border:1px solid #cfd2df;border-radius:8px;max-width:100%}
+.note{font-size:13px;color:var(--muted);line-height:1.5}.status{margin-top:15px;padding:12px;border-radius:9px;background:#f1f0ff;color:#39317f;white-space:pre-wrap}.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}.price-card{padding:20px;text-align:center}.price-card h3{margin:0}.price{font-size:28px;color:var(--brand);font-weight:800;margin:12px 0}.price-card p{color:var(--muted);font-size:14px;line-height:1.5}
+footer{text-align:center;padding:28px;color:#777;background:#fff;margin-top:35px}
+.hidden{display:none!important}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding-top:42px}.wrap{padding:26px 14px}.tool-panel{padding:16px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">SmartDoc AI</div>
-<nav>
-<a href="#" onclick="showHome()">Home</a>
-<a href="#categories">Tools</a>
-<a href="#pricing">Pricing</a>
-</nav>
+  <div class="logo" onclick="showHome()">SmartDoc AI</div>
+  <nav><a href="#" onclick="showHome();return false">Home</a><a href="#categories" onclick="showHome();return true">Tools</a><a href="#pricing" onclick="showHome();return true">Pricing</a></nav>
 </header>
-
 <section class="hero">
-<h1>All Your Document Tools in One Place</h1>
-<p>PDF, Word, Excel, PowerPoint, Image and AI tools.<br>Simple, fast and easy to use.</p>
-<div class="offer">🎉 LAUNCH OFFER – LIMITED PERIOD: 10 DAYS ONLY!<br>Prices may increase after the offer ends.</div>
-<button class="primary" onclick="document.getElementById('categories').scrollIntoView()">Explore Tools</button>
+  <h1>All Your Document Tools in One Place</h1>
+  <p>PDF, Word, Excel, PowerPoint, Image and AI tools.<br>Simple, fast and easy to use.</p>
+  <div class="offer">🎉 LAUNCH OFFER – LIMITED PERIOD: 10 DAYS ONLY!<br>Introductory prices may increase after the offer ends.</div>
 </section>
-
 <main id="homePage" class="page active">
-<section class="container" id="categories">
-<h2>Choose Your Tool Category</h2>
-<p class="subtitle">Select a category to explore available tools.</p>
-<div class="categories" id="categoryList"></div>
+<section class="wrap" id="categories">
+  <h2 class="section-title">Choose Your Tool Category</h2>
+  <p class="sub">Select a category first. Upload your file only after choosing a tool.</p>
+  <div class="grid" id="categoryList"></div>
 </section>
-<section class="container" id="pricing">
-<h2>Simple Pricing Plans</h2>
-<p class="subtitle">Start free. Upgrade when you need more.</p>
-<div class="prices">
-<div class="price"><h3>Free Trial</h3><strong>₹0</strong><p>24 hours<br>3 tool operations<br>5 MB per file<br>1 AI use</p></div>
-<div class="price"><h3>Day Pass</h3><strong>₹29</strong><p>24-hour access</p></div>
-<div class="price"><h3>Week Pass</h3><strong>₹79</strong><p>7-day access</p></div>
-<div class="price"><h3>Monthly</h3><strong>₹199</strong><p>Monthly Premium</p></div>
-<div class="price"><h3>Yearly</h3><strong>₹1,699</strong><p>Yearly Premium</p></div>
-</div>
-<p class="subtitle" style="margin-top:20px">Free trial expiry does not automatically charge you. Subscription requires your approval.</p>
+<section class="wrap" id="pricing">
+  <h2 class="section-title">Simple Pricing Plans</h2>
+  <p class="sub">Choose the access period that works for you.</p>
+  <div class="prices">
+    <div class="price-card"><h3>Free Trial</h3><div class="price">₹0</div><p>24 hours<br>3 tool operations<br>5 MB maximum file<br>1 AI use</p></div>
+    <div class="price-card"><h3>Day Pass</h3><div class="price">₹29</div><p>24-hour access</p></div>
+    <div class="price-card"><h3>Week Pass</h3><div class="price">₹79</div><p>7-day access</p></div>
+    <div class="price-card"><h3>Monthly Premium</h3><div class="price">₹199</div><p>30-day access</p></div>
+    <div class="price-card"><h3>Yearly Premium</h3><div class="price">₹1,699</div><p>365-day access</p></div>
+  </div>
+  <p class="sub" style="margin-top:18px">Free trial expiry does not automatically charge you. Payment and subscription require your explicit approval.</p>
+  <p class="note" style="text-align:center">Launch offer period begins on the confirmed public launch date. Payment gateway and subscription activation are not connected in this demo.</p>
 </section>
 </main>
-
-<section id="categoryPage" class="container page">
-<button class="back" onclick="showHome()">← Back to Home</button>
-<h2 id="categoryTitle"></h2>
-<p class="subtitle">Choose the tool you want to use.</p>
-<div class="tools" id="toolList"></div>
+<section id="categoryPage" class="wrap page">
+  <button class="btn secondary back" onclick="showHome()">← Back to Home</button>
+  <h2 class="section-title" id="categoryTitle"></h2><p class="sub">Choose a tool to continue.</p>
+  <div class="tools-grid" id="toolList"></div>
 </section>
-
-<section id="toolPage" class="container page">
-<button class="back" onclick="showCategory()">← Back to Tools</button>
-<h2 id="toolTitle"></h2>
-<p class="subtitle">Upload your document to get started.</p>
-<div class="upload-area">
-<p>Select your file</p>
-<input type="file" id="fileInput">
-</div>
-<button class="primary" onclick="alert('This tool will be activated after its functionality is developed and tested.')">Continue</button>
+<section id="toolPage" class="wrap page">
+  <button class="btn secondary back" onclick="showCategory()">← Back to Tools</button>
+  <h2 class="section-title" id="toolTitle"></h2>
+  <p class="sub" id="toolDescription">Select your file to get started.</p>
+  <div class="tool-panel">
+    <div class="drop" id="uploadArea">
+      <strong>Select document or image file</strong>
+      <input type="file" id="fileInput" multiple>
+      <p class="note" id="fileHint">Choose the file(s) required for this tool.</p>
+    </div>
+    <div id="extraControls"></div>
+    <button class="btn" id="runButton" onclick="runSelectedTool()">Run Tool</button>
+    <div id="status" class="status hidden" role="status"></div>
+  </div>
+  <p class="note" style="text-align:center">Files are processed in your browser for supported tools. Do not upload confidential documents to an untrusted device.</p>
 </section>
-
 <footer>© 2026 SmartDoc AI. All rights reserved.</footer>
-</body>
-  
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
-const categories = {
-"PDF Tools": [
-"Merge PDF","Split PDF","Compress PDF","PDF to Word",
-"PDF to Image (JPG / PNG)","Rotate PDF","Protect PDF","Unlock PDF"
-],
-"Word Tools": [
-"Word to PDF","Document Editor","Word Counter",
-"Remove Formatting","Word to Text","Text to Word"
-],
-"Excel Tools": [
-"Excel to PDF","Excel to Image","CSV to Excel","Excel Viewer",
-"Excel to CSV","Excel to Text","Remove Duplicate Rows",
-"AI Pivot Table Generator","AI Excel Data Analyzer",
-"Excel Sort – Ascending & Descending",
-"Excel Colour Formatting"
-],
-"PowerPoint Tools": [
-"PPT to PDF","PDF to PPT","PPT to Images",
-"Merge PPT","Compress PPT","Presentation Editor"
-],
-"Image Tools": [
-"Image Resize","Image Compress","PNG to JPG","JPG to PNG",
-"Image to PDF","Image Crop","Background Remover"
-],
-"AI Tools": [
-"AI Document Summarizer","AI Translator – 20+ Languages",
-"AI Document Assistant"
-]
+"use strict";
+const CATEGORIES = {
+"PDF Tools":{icon:"📄",tools:["Merge PDF","Split PDF","Compress PDF","PDF to Word","PDF to Image (JPG / PNG)","Rotate PDF","Protect PDF","Unlock PDF"]},
+"Word Tools":{icon:"📝",tools:["Word to PDF","Document Editor","Word Counter","Remove Formatting","Word to Text","Text to Word"]},
+"Excel Tools":{icon:"📊",tools:["Excel to PDF","Excel to Image","CSV to Excel","Excel Viewer","Excel to CSV","Excel to Text","Remove Duplicate Rows","AI Pivot Table Generator","AI Excel Data Analyzer","Excel Sort – Ascending & Descending","Excel Colour Formatting"]},
+"PowerPoint Tools":{icon:"📽️",tools:["PPT to PDF","PDF to PPT","PPT to Images","Merge PPT","Compress PPT","Presentation Editor"]},
+"Image Tools":{icon:"🖼️",tools:["Image Resize","Image Compress","PNG to JPG","JPG to PNG","Image to PDF","Image Crop","Background Remover"]},
+"AI Tools":{icon:"🤖",tools:["AI Document Summarizer","AI Translator – 20+ Languages","AI Document Assistant"]}
 };
-
-const icons = {
-"PDF Tools":"📄",
-"Word Tools":"📝",
-"Excel Tools":"📊",
-"PowerPoint Tools":"📽️",
-"Image Tools":"🖼️",
-"AI Tools":"🤖"
-};
-
-let selectedCategory = "";
-
-function showPage(id) {
-document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-window.scrollTo(0,0);
-}
-
-function showHome() {
-showPage("homePage");
-}
-
-function showCategory() {
-showPage("categoryPage");
-}
-
-function openCategory(name) {
-selectedCategory = name;
-document.getElementById("categoryTitle").textContent = name;
-const list = document.getElementById("toolList");
-list.innerHTML = "";
-categories[name].forEach(tool => {
-const button = document.createElement("button");
-button.className = "tool";
-button.textContent = "➜ " + tool;
-button.onclick = () => openTool(tool);
-list.appendChild(button);
-});
-showCategory();
-}
-
-function openTool(name) {
-document.getElementById("toolTitle").textContent = name;
-showPage("toolPage");
-}
-
-const categoryList = document.getElementById("categoryList");
-Object.keys(categories).forEach(name => {
-const card = document.createElement("div");
-card.className = "category";
-card.innerHTML = `<div class="emoji">${icons[name]}</div><h3>${name}</h3><p style="color:#777;margin-top:8px">${categories[name].length} tools</p>`;
-card.onclick = () => openCategory(name);
-categoryList.appendChild(card);
-});
+let currentCategory="",currentTool="";
+const $=id=>document.getElementById(id);
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
+function showHome(){showPage("homePage")}
+function showCategory(){showPage("categoryPage")}
+function openCategory(name){currentCategory=name;$("categoryTitle").textContent=name;$("toolList").innerHTML="";CATEGORIES[name].tools.forEach(t=>{const b=document.createElement("button");b.className="tool-card";b.innerHTML="<span>➜</span>"+t;b.onclick=()=>openTool(t);$("toolList").appendChild(b)});showPage("categoryPage")}
+function openTool(name){currentTool=name;$("toolTitle").textContent=name;$("fileInput").value="";$("status").classList.add("hidden");$("status").textContent="";$("extraControls").innerHTML="";$("fileInput").multiple=name==="Merge PDF";$("fileInput").accept=acceptFor(name);$("toolDescription").textContent=descriptionFor(name);$("fileHint").textContent=name==="Merge PDF"?"Select 2 or more PDF files in the order you want them merged.":"Select the file required for this tool.";buildControls(name);showPage("toolPage")}
+function acceptFor(n){if(n.includes("PDF")||["Merge PDF","Split PDF","Compress PDF","Rotate PDF","Protect PDF","Unlock PDF"].includes(n))return ".pdf,application/pdf";if(n.includes("Excel")||n.includes("CSV")||n.includes("Pivot")||n.includes("Duplicate")||n.includes("Sort")||n.includes("Colour"))return ".xlsx,.xls,.csv";if(n.includes("Word")||n.includes("Document")||n.includes("Text"))return ".doc,.docx,.txt";if(n.includes("PPT"))return ".ppt,.pptx";return "image/*"}
+function descriptionFor(n){const map={"Merge PDF":"Combine multiple PDF files into one PDF.","Split PDF":"Extract a selected page range into a new PDF.","Compress PDF":"Re-save a PDF with object streams. This may not reduce its size.","PDF to Word":"Extract selectable PDF text into a Word-compatible document. Layout may change.","PDF to Image (JPG / PNG)":"Render PDF pages as PNG images.","Rotate PDF":"Rotate all pages by the selected angle.","Protect PDF":"Password encryption is not enabled in this browser-only build.","Unlock PDF":"Password removal is not enabled in this browser-only build.","Word Counter":"Count words, characters and lines from text you enter.","Excel Sort – Ascending & Descending":"Sort worksheet rows by a selected column.","Remove Duplicate Rows":"Remove exact duplicate rows from a spreadsheet.","Image Resize":"Resize an image to the dimensions you choose.","Image Compress":"Export an image at a chosen quality."};return map[n]||"This tool is listed in the SmartDoc AI catalogue. Its processing module is not enabled yet."}
+function field(label,id,type="number",value=""){return `<div class="controls"><div><label for="${id}">${label}</label><input id="${id}" type="${type}" value="${value}"></div></div>`}
+function buildControls(n){let h="";if(n==="Split PDF")h=field("Start page","startPage")+field("End page","endPage");if(n==="Rotate PDF")h=`<div class="controls"><div><label for="rotation">Rotation</label><select id="rotation"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select></div></div>`;if(n==="Word Counter"||n==="Document Editor"||n==="Text to Word"||n==="Word to Text")h=`<label for="textInput">Enter or paste text</label><textarea id="textInput" rows="8" style="width:100%;padding:12px;border:1px solid #cfd2df;border-radius:8px"></textarea>`;if(n==="Image Resize")h=field("Width (pixels)","imgWidth")+field("Height (pixels)","imgHeight");if(n==="Image Compress")h=field("Quality (0.1 to 1)","quality","number","0.75");$("extraControls").innerHTML=h}
+function showStatus(msg){$("status").textContent=msg;$("status").classList.remove("hidden")}
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function downloadPDF(bytes,name){download(new Blob([bytes],{type:"application/pdf"}),name)}
+async function runSelectedTool(){const files=[...$("fileInput").files],n=currentTool;try{$("runButton").disabled=true;showStatus("Processing…");if(["Word Counter","Document Editor","Text to Word","Word to Text"].includes(n)){const t=$("textInput").value;if(n==="Word Counter"){showStatus(`Words: ${(t.trim().match(/\S+/g)||[]).length}\nCharacters: ${t.length}\nLines: ${t? t.split(/\r?\n/).length:0}`)}else if(n==="Text to Word"||n==="Document Editor"){download(new Blob([t],{type:"application/msword"}),"document.doc");showStatus("Downloaded a basic text-based .doc file. Rich formatting is not preserved.")}else{download(new Blob([t],{type:"text/plain"}),"document.txt");showStatus("Downloaded text file.")}return}
+if(!files.length)throw Error("Please select a file first.");
+if(n==="Merge PDF"){if(files.length<2)throw Error("Select at least 2 PDF files.");const out=await PDFLib.PDFDocument.create();for(const f of files){const p=await PDFLib.PDFDocument.load(await f.arrayBuffer());(await out.copyPages(p,p.getPageIndices())).forEach(x=>out.addPage(x))}downloadPDF(await out.save(),"merged.pdf");showStatus("Merged PDF downloaded.");return}
+if(["Split PDF","Compress PDF","Rotate PDF"].includes(n)){const p=await PDFLib.PDFDocument.load(await files[0].arrayBuffer());if(n==="Split PDF"){const s=+$("startPage").value,e=+$("endPage").value;if(!s||!e||s<1||e<s||e>p.getPageCount())throw Error("Enter a valid page range. PDF has "+p.getPageCount()+" pages.");const out=await PDFLib.PDFDocument.create(),idx=Array.from({length:e-s+1},(_,i)=>s-1+i);(await out.copyPages(p,idx)).forEach(x=>out.addPage(x));downloadPDF(await out.save(),"split-pages.pdf");showStatus("Selected pages downloaded.");return}if(n==="Rotate PDF"){const a=+$("rotation").value;p.getPages().forEach(x=>x.setRotation(PDFLib.degrees((x.getRotation().angle+a)%360)));downloadPDF(await p.save(),"rotated.pdf");showStatus("Rotated PDF downloaded.");return}const bytes=await p.save({useObjectStreams:true});downloadPDF(bytes,"resaved.pdf");showStatus("PDF re-saved. This basic method does not guarantee a smaller file.");return}
+if(n==="PDF to Word"){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const pdf=await pdfjsLib.getDocument({data:await files[0].arrayBuffer()}).promise;let txt="";for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),c=await pg.getTextContent();txt+=c.items.map(x=>x.str).join(" ")+"\n\n"}const safe=txt.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));download(new Blob(["<html><body><pre>"+safe+"</pre></body></html>"],{type:"application/msword"}),"converted.doc");showStatus("Text extracted to .doc. Original layout and images are not preserved; scanned PDFs need OCR.");return}
+if(n==="PDF to Image (JPG / PNG)"){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const pdf=await pdfjsLib.getDocument({data:await files[0].arrayBuffer()}).promise;for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),v=pg.getViewport({scale:1.5}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext("2d"),viewport:v}).promise;const blob=await new Promise(r=>c.toBlob(r,"image/png"));download(blob,`page-${i}.png`)}showStatus("PNG page images generated. Your browser may ask permission for multiple downloads.");return}
+if(n==="Word to Text"||n==="Word to PDF"||n==="Excel to PDF"||n==="Excel to Image"||n==="CSV to Excel"||n==="Excel Viewer"||n==="Excel to CSV"||n==="Excel to Text"||n==="Remove Duplicate Rows"||n.includes("Excel Sort")||n==="Excel Colour Formatting"){await runSpreadsheetOrText(n,files[0]);return}
+if(n==="Image Resize"||n==="Image Compress"||n==="PNG to JPG"||n==="JPG to PNG"||n==="Image Crop"||n==="Image to PDF"){await runImageTool(n,files[0]);return}
+if(n==="Protect PDF"||n==="Unlock PDF")throw Error("Secure PDF password protection/removal is not included in this browser-only build. We will add a vetted encryption module before enabling this tool.");
+throw Error("This tool is listed but its processing module is not implemented yet. It will remain unavailable until built and tested.");
+}catch(e){console.error(e);showStatus("Could not complete: "+e.message)}finally{$("runButton").disabled=false}}
+async function runSpreadsheetOrText(n,file){if(!window.XLSX)throw Error("Spreadsheet library did not load.");const data=await file.arrayBuffer(),wb=XLSX.read(data,{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{header:1});if(n==="Remove Duplicate Rows"){const seen=new Set(),out=rows.filter(r=>{const k=JSON.stringify(r);if(seen.has(k))return false;seen.add(k);return true});const nw=XLSX.utils.book_new();XLSX.utils.book_append_sheet(nw,XLSX.utils.aoa_to_sheet(out),"Cleaned");XLSX.writeFile(nw,"duplicates-removed.xlsx");showStatus("Exact duplicate rows removed.");return}if(n.includes("Excel Sort")){const col=Number(prompt("Enter column number to sort (A=1, B=2, etc.)","1"))-1;if(!Number.isInteger(col)||col<0)throw Error("Invalid column number.");const asc=confirm("Press OK for ascending; Cancel for descending.");const header=rows[0],body=rows.slice(1).sort((a,b)=>String(a[col]??"").localeCompare(String(b[col]??""),undefined,{numeric:true})*(asc?1:-1));const nw=XLSX.utils.book_new();XLSX.utils.book_append_sheet(nw,XLSX.utils.aoa_to_sheet([header,...body]),"Sorted");XLSX.writeFile(nw,"sorted.xlsx");showStatus("Sorted worksheet downloaded.");return}if(n==="Excel Viewer"){showStatus(rows.slice(0,30).map(r=>r.join(" | ")).join("\n"));return}if(n==="Excel to CSV"){download(new Blob([XLSX.utils.sheet_to_csv(ws)],{type:"text/csv"}),"converted.csv");return}if(n==="Excel to Text"){download(new Blob([XLSX.utils.sheet_to_txt(ws)],{type:"text/plain"}),"converted.txt");return}if(n==="CSV to Excel"){XLSX.writeFile(wb,"converted.xlsx");showStatus("Excel workbook downloaded.");return}if(n==="Excel Colour Formatting"){throw Error("Colour formatting export needs a spreadsheet style-writing library; not enabled yet.");}throw Error("This conversion requires a dedicated document conversion module.")}
+async function runImageTool(n,file){const img=new Image(),url=URL.createObjectURL(file);await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(Error("Cannot read image."));img.src=url});const c=document.createElement("canvas"),ctx=c.getContext("2d");let w=img.naturalWidth,h=img.naturalHeight;if(n==="Image Resize"){w=+$("imgWidth").value||w;h=+$("imgHeight").value||h}else if(n==="Image Crop"){const nw=Math.floor(w*.8),nh=Math.floor(h*.8);c.width=nw;c.height=nh;ctx.drawImage(img,(w-nw)/2,(h-nh)/2,nw,nh,0,0,nw,nh);const b=await new Promise(r=>c.toBlob(r,"image/png"));download(b,"cropped.png");URL.revokeObjectURL(url);showStatus("Centre-cropped image downloaded.");return}c.width=w;c.height=h;ctx.drawImage(img,0,0,w,h);const mime=n==="PNG to JPG"||n==="Image Compress"?"image/jpeg":n==="JPG to PNG"?"image/png":"image/png";const q=Math.min(1,Math.max(.1,+$("quality")?.value||.75));const b=await new Promise(r=>c.toBlob(r,mime,q));download(b,n==="PNG to JPG"?"converted.jpg":n==="JPG to PNG"?"converted.png":n==="Image Compress"?"compressed.jpg":"resized.png");URL.revokeObjectURL(url);showStatus("Image downloaded.")}
+function renderCategories(){const box=$("categoryList");Object.entries(CATEGORIES).forEach(([name,v])=>{const d=document.createElement("div");d.className="category";d.innerHTML=`<div class="emoji">${v.icon}</div><h3>${name}</h3><p>${v.tools.length} tools</p>`;d.onclick=()=>openCategory(name);box.appendChild(d)})}
+renderCategories();
 </script>
 </body>
-</html>
-
 </html>
