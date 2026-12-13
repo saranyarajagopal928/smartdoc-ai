@@ -109,7 +109,33 @@ function downloadPDF(bytes,name){download(new Blob([bytes],{type:"application/pd
 async function runSelectedTool(){const files=[...$("fileInput").files],n=currentTool;try{$("runButton").disabled=true;showStatus("Processing…");if(["Word Counter","Document Editor","Text to Word","Word to Text"].includes(n)){const t=$("textInput").value;if(n==="Word Counter"){showStatus(`Words: ${(t.trim().match(/\S+/g)||[]).length}\nCharacters: ${t.length}\nLines: ${t? t.split(/\r?\n/).length:0}`)}else if(n==="Text to Word"||n==="Document Editor"){download(new Blob([t],{type:"application/msword"}),"document.doc");showStatus("Downloaded a basic text-based .doc file. Rich formatting is not preserved.")}else{download(new Blob([t],{type:"text/plain"}),"document.txt");showStatus("Downloaded text file.")}return}
 if(!files.length)throw Error("Please select a file first.");
 if(n==="Merge PDF"){if(files.length<2)throw Error("Select at least 2 PDF files.");const out=await PDFLib.PDFDocument.create();for(const f of files){const p=await PDFLib.PDFDocument.load(await f.arrayBuffer());(await out.copyPages(p,p.getPageIndices())).forEach(x=>out.addPage(x))}downloadPDF(await out.save(),"merged.pdf");showStatus("Merged PDF downloaded.");return}
-if(["Split PDF","Compress PDF","Rotate PDF"].includes(n)){const p=await PDFLib.PDFDocument.load(await files[0].arrayBuffer());if(n==="Split PDF"){const s=+$("startPage").value,e=+$("endPage").value;if(!s||!e||s<1||e<s||e>p.getPageCount())throw Error("Enter a valid page range. PDF has "+p.getPageCount()+" pages.");const out=await PDFLib.PDFDocument.create(),idx=Array.from({length:e-s+1},(_,i)=>s-1+i);(await out.copyPages(p,idx)).forEach(x=>out.addPage(x));downloadPDF(await out.save(),"split-pages.pdf");showStatus("Selected pages downloaded.");return}if(n==="Rotate PDF"){const a=+$("rotation").value;p.getPages().forEach(x=>x.setRotation(PDFLib.degrees((x.getRotation().angle+a)%360)));downloadPDF(await p.save(),"rotated.pdf");showStatus("Rotated PDF downloaded.");return}const bytes=await p.save({useObjectStreams:true});downloadPDF(bytes,"resaved.pdf");showStatus("PDF re-saved. This basic method does not guarantee a smaller file.");return}
+if(["Split PDF","Compress PDF","Rotate PDF"].includes(n)){
+const p=await PDFLib.PDFDocument.load(await files[0].arrayBuffer());
+if(n==="Split PDF"){
+const s=+$("startPage").value,e=+$("endPage").value;
+if(!s||!e||s<1||e<s||e>p.getPageCount())throw Error("Enter a valid page range. PDF has "+p.getPageCount()+" pages.");
+for(let page=s;page<=e;page++){
+const out=await PDFLib.PDFDocument.create();
+const copied=await out.copyPages(p,[page-1]);
+out.addPage(copied[0]);
+downloadPDF(await out.save(),"Page-"+page+".pdf");
+}
+showStatus("Separate page PDFs created. Check your downloads.");
+return;
+}
+if(n==="Rotate PDF"){
+const a=+$("rotation").value;
+p.getPages().forEach(x=>x.setRotation(PDFLib.degrees((x.getRotation().angle+a)%360)));
+downloadPDF(await p.save(),"rotated.pdf");
+showStatus("Rotated PDF downloaded.");
+return;
+}
+const bytes=await p.save({useObjectStreams:true});
+downloadPDF(bytes,"resaved.pdf");
+showStatus("PDF re-saved. This basic method does not guarantee a smaller file.");
+return;
+}
+
 if(n==="PDF to Word"){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const pdf=await pdfjsLib.getDocument({data:await files[0].arrayBuffer()}).promise;let txt="";for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),c=await pg.getTextContent();txt+=c.items.map(x=>x.str).join(" ")+"\n\n"}const safe=txt.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));download(new Blob(["<html><body><pre>"+safe+"</pre></body></html>"],{type:"application/msword"}),"converted.doc");showStatus("Text extracted to .doc. Original layout and images are not preserved; scanned PDFs need OCR.");return}
 if(n==="PDF to Image (JPG / PNG)"){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const pdf=await pdfjsLib.getDocument({data:await files[0].arrayBuffer()}).promise;for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),v=pg.getViewport({scale:1.5}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext("2d"),viewport:v}).promise;const blob=await new Promise(r=>c.toBlob(r,"image/png"));download(blob,`page-${i}.png`)}showStatus("PNG page images generated. Your browser may ask permission for multiple downloads.");return}
 if(n==="Word to Text"||n==="Word to PDF"||n==="Excel to PDF"||n==="Excel to Image"||n==="CSV to Excel"||n==="Excel Viewer"||n==="Excel to CSV"||n==="Excel to Text"||n==="Remove Duplicate Rows"||n.includes("Excel Sort")||n==="Excel Colour Formatting"){await runSpreadsheetOrText(n,files[0]);return}
