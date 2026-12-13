@@ -130,10 +130,30 @@ downloadPDF(await p.save(),"rotated.pdf");
 showStatus("Rotated PDF downloaded.");
 return;
 }
-const bytes=await p.save({useObjectStreams:true});
-downloadPDF(bytes,"resaved.pdf");
-showStatus("PDF re-saved. This basic method does not guarantee a smaller file.");
+  
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const pdf=await pdfjsLib.getDocument({data:await files[0].arrayBuffer()}).promise;
+const out=await PDFLib.PDFDocument.create();
+for(let i=1;i<=pdf.numPages;i++){
+const page=await pdf.getPage(i);
+const viewport=page.getViewport({scale:1.3});
+const canvas=document.createElement("canvas");
+canvas.width=viewport.width;
+canvas.height=viewport.height;
+await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
+const data=canvas.toDataURL("image/jpeg",0.65).split(",")[1];
+const binary=atob(data);
+const bytes=new Uint8Array(binary.length);
+for(let j=0;j<binary.length;j++)bytes[j]=binary.charCodeAt(j);
+const image=await out.embedJpg(bytes);
+const size=p.getPages()[i-1].getSize();
+const newPage=out.addPage([size.width,size.height]);
+newPage.drawImage(image,{x:0,y:0,width:size.width,height:size.height});
+}
+downloadPDF(await out.save(),"compressed.pdf");
+showStatus("Compressed PDF downloaded. Text search and selection are not preserved.");
 return;
+
 }
 
 if(n==="PDF to Word"){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const pdf=await pdfjsLib.getDocument({data:await files[0].arrayBuffer()}).promise;let txt="";for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),c=await pg.getTextContent();txt+=c.items.map(x=>x.str).join(" ")+"\n\n"}const safe=txt.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));download(new Blob(["<html><body><pre>"+safe+"</pre></body></html>"],{type:"application/msword"}),"converted.doc");showStatus("Text extracted to .doc. Original layout and images are not preserved; scanned PDFs need OCR.");return}
