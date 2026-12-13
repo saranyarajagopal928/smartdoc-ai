@@ -5,84 +5,331 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartDoc AI | All-in-One Document Tools</title>
+<meta name="description" content="SmartDoc AI offers simple online PDF, Word, Excel, image and document tools.">
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f8fc;color:#20243a}
-header{background:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:bold;color:#5145cd}
-nav a{margin:8px;text-decoration:none;color:#333}
-.hero{text-align:center;padding:75px 18px;background:#eeedff}
-.hero h1{font-size:40px;margin:10px}
-.hero p{color:#555;font-size:17px;line-height:1.6}
-.tag{color:#5145cd;font-weight:bold}
-.btn{display:inline-block;background:#5145cd;color:white;padding:14px 25px;border-radius:8px;text-decoration:none;margin-top:15px}
-section{padding:45px 6%;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:28px}
-.card{background:white;padding:25px 15px;border-radius:14px;box-shadow:0 4px 15px #0000000a}
-.card h3{color:#5145cd}
-.card p{color:#666;font-size:14px;line-height:1.5}
-.upload{background:white;padding:25px;border-radius:14px;max-width:550px;margin:25px auto}
-input{max-width:100%;margin:15px}
-footer{background:#20243a;color:white;text-align:center;padding:30px}
-@media(max-width:600px){.hero h1{font-size:30px}header{gap:12px}nav a{margin:5px}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f6f7fc;color:#20243b}
+header{background:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;color:#5145cd;cursor:pointer}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#333;text-decoration:none;cursor:pointer}
+button{border:0;border-radius:9px;padding:13px 20px;background:#5145cd;color:white;font-size:15px;cursor:pointer}
+button:hover{opacity:.88}
+.hero{text-align:center;padding:90px 20px;background:#eeedff}
+.hero h1{font-size:42px;margin:20px 0}
+.hero p{font-size:19px;color:#555;line-height:1.7}
+.hero button{margin-top:25px}
+section{padding:55px 6%;text-align:center}
+h2{font-size:32px;margin-bottom:18px}
+.subtitle{color:#666;margin-bottom:35px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;padding:35px 20px;border-radius:20px;box-shadow:0 5px 25px #00000008;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 8px 25px #00000015}
+.card h3{color:#5145cd;font-size:23px;margin-bottom:15px}
+.card p{color:#666;line-height:1.6}
+.page{display:none;min-height:70vh;padding:45px 6%;text-align:center}
+.page.active{display:block}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:30px}
+.tool{background:white;padding:25px;border-radius:15px;box-shadow:0 4px 20px #00000008;cursor:pointer}
+.tool h3{color:#5145cd;margin-bottom:12px}
+.tool p{color:#666;font-size:14px;line-height:1.5}
+.back{background:#e9e8ff;color:#5145cd;margin-bottom:25px}
+.upload-box{background:white;padding:35px 20px;border-radius:18px;max-width:650px;margin:30px auto;box-shadow:0 5px 25px #00000008}
+input[type=file]{display:block;margin:25px auto;max-width:100%}
+.result{margin-top:20px;color:#16834a;font-weight:bold;word-break:break-word}
+.download{display:inline-block;margin-top:20px;text-decoration:none;background:#16834a;color:white;padding:13px 20px;border-radius:9px}
+.plan{background:white;padding:35px;border-radius:18px}
+.plan h3{color:#5145cd;font-size:25px;margin-bottom:15px}
+footer{background:#20243b;color:white;text-align:center;padding:40px 15px;line-height:2}
+.small{font-size:13px;color:#888;margin-top:15px}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">SmartDoc AI</div>
+<div class="logo" onclick="showHome()">SmartDoc AI</div>
 <nav>
-<a href="#tools">Tools</a>
-<a href="#about">About</a>
-<a href="#pricing">Pricing</a>
+<a onclick="showHome()">Home</a>
+<a onclick="showCategory('pdf')">PDF Tools</a>
+<a onclick="showCategory('word')">Word</a>
+<a onclick="showCategory('excel')">Excel</a>
+<a onclick="showCategory('ai')">AI Tools</a>
+<a onclick="showCategory('pricing')">Pricing</a>
 </nav>
 </header>
 
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+
 <div class="hero">
-<p class="tag">YOUR ALL-IN-ONE DOCUMENT PLATFORM</p>
+<p><b>YOUR ALL-IN-ONE DOCUMENT PLATFORM</b></p>
 <h1>All Your Document Tools in One Place</h1>
-<p>PDF, Word, Excel, PowerPoint, Images and AI tools.<br>
-Simple, Smart and Easy Document Solutions.</p>
-<a href="#tools" class="btn">Explore All Tools</a>
+<p>PDF, Word, Excel, PowerPoint, Images and AI tools.</p>
+<p>Simple, Smart and Easy Document Solutions.</p>
+<button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
+Explore All Tools
+</button>
 </div>
 
-<section id="tools">
+<section id="categories">
 <h2>Explore Our Tools</h2>
-<p>Everything you need to manage your documents.</p>
+<p class="subtitle">Everything you need to manage your documents.</p>
+
 <div class="grid">
-<div class="card"><h3>📄 PDF Tools</h3><p>Merge, Split, Compress and Convert PDF files.</p></div>
-<div class="card"><h3>📝 Word Tools</h3><p>Create, Edit and Convert Word documents.</p></div>
-<div class="card"><h3>📊 Excel Tools</h3><p>Manage and Convert Excel spreadsheets.</p></div>
-<div class="card"><h3>📽️ PowerPoint Tools</h3><p>Manage and Convert presentations.</p></div>
-<div class="card"><h3>🖼️ Image Tools</h3><p>Resize, Compress and Convert images.</p></div>
-<div class="card"><h3>🤖 AI Tools</h3><p>Summarize, Translate and Understand documents.</p></div>
+<div class="card" onclick="showCategory('pdf')">
+<h3>📄 PDF Tools</h3>
+<p>Merge, Split, Compress and Convert PDF files.</p>
 </div>
-<div class="upload">
-<h3>Upload Your Document</h3>
-<input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png">
-<p>Choose your document to get started.</p>
+<div class="card" onclick="showCategory('word')">
+<h3>📝 Word Tools</h3>
+<p>Create, Edit and Convert Word documents.</p>
+</div>
+<div class="card" onclick="showCategory('excel')">
+<h3>📊 Excel Tools</h3>
+<p>Manage and Convert Excel spreadsheets.</p>
+</div>
+<div class="card" onclick="showCategory('ppt')">
+<h3>🎥 PowerPoint Tools</h3>
+<p>Manage and Convert presentations.</p>
+</div>
+<div class="card" onclick="showCategory('image')">
+<h3>🖼️ Image Tools</h3>
+<p>Resize, Compress and Convert images.</p>
+</div>
+<div class="card" onclick="showCategory('ai')">
+<h3>🤖 AI Tools</h3>
+<p>Summarize, Translate and Understand documents.</p>
+</div>
 </div>
 </section>
 
-<section id="about">
+<section>
 <h2>Why SmartDoc AI?</h2>
-<p>One platform for your everyday document needs.</p>
-<p>Easy to use • Fast workflow • Multiple file formats</p>
+<p class="subtitle">One platform for your everyday document needs.</p>
+<p>Easy to use · Fast workflow · Multiple file formats</p>
 </section>
-
-<section id="pricing">
-<h2>Simple Plans</h2>
-<div class="grid">
-<div class="card"><h3>Free</h3><p>Access to selected basic tools.</p></div>
-<div class="card"><h3>Premium</h3><p>More tools and advanced features.</p></div>
 </div>
-</section>
+
+<!-- CATEGORY PAGE -->
+<div id="category" class="page">
+<button class="back" onclick="showHome()">← Back to Home</button>
+<h2 id="categoryTitle">PDF Tools</h2>
+<p class="subtitle" id="categoryDescription"></p>
+<div id="toolGrid" class="tool-grid"></div>
+</div>
+
+<!-- INDIVIDUAL TOOL PAGE -->
+<div id="toolPage" class="page">
+<button class="back" onclick="goBack()">← Back to Tools</button>
+<h2 id="toolTitle">Merge PDF</h2>
+<p class="subtitle" id="toolDescription"></p>
+
+<div class="upload-box">
+<h3 id="uploadHeading">Upload Your Documents</h3>
+<input type="file" id="fileInput" multiple accept=".pdf">
+<p id="fileInfo">Select your PDF files to get started.</p>
+<button id="processButton" onclick="processTool()">Merge PDF</button>
+<div class="result" id="result"></div>
+<a id="downloadLink" class="download" style="display:none" download="SmartDoc-AI.pdf">Download File</a>
+<p class="small">Your documents are processed in your browser for this tool.</p>
+</div>
+</div>
+
+<!-- PRICING PAGE -->
+<div id="pricing" class="page">
+<h2>Simple Plans</h2>
+<p class="subtitle">Choose the plan that suits your needs.</p>
+<div class="grid">
+<div class="plan">
+<h3>Free</h3>
+<p>Access to selected basic tools.</p>
+<h2>₹0</h2>
+</div>
+<div class="plan">
+<h3>Premium</h3>
+<p>More tools and advanced features.</p>
+<h2>Coming Soon</h2>
+</div>
+</div>
+</div>
 
 <footer>
-<h3>SmartDoc AI</h3>
+<h2>SmartDoc AI</h2>
 <p>All Your Documents. One Smart Platform.</p>
 <p>© 2026 SmartDoc AI</p>
 </footer>
 
+<script>
+const categories = {
+pdf:{
+title:"PDF Tools",
+description:"Manage your PDF documents easily.",
+tools:[
+["Merge PDF","Combine multiple PDF files into one document."],
+["Split PDF","Separate PDF documents into individual pages."],
+["Compress PDF","Reduce the size of PDF documents."],
+["PDF to Word","Convert PDF documents to Word."],
+["Word to PDF","Convert Word documents to PDF."]
+]},
+word:{
+title:"Word Tools",
+description:"Manage your Word documents.",
+tools:[
+["Word to PDF","Convert Word files into PDF."],
+["PDF to Word","Convert PDF into editable Word files."],
+["Document Editor","Create and edit documents."]
+]},
+excel:{
+title:"Excel Tools",
+description:"Manage your spreadsheet files.",
+tools:[
+["Excel to PDF","Convert Excel sheets to PDF."],
+["CSV to Excel","Convert CSV files to Excel."],
+["Excel Viewer","View spreadsheet files."]
+]},
+ppt:{
+title:"PowerPoint Tools",
+description:"Manage your presentations.",
+tools:[
+["PPT to PDF","Convert presentations to PDF."],
+["PDF to PPT","Convert PDF into presentations."]
+]},
+image:{
+title:"Image Tools",
+description:"Manage your images.",
+tools:[
+["Image Resize","Resize image files."],
+["Image Compress","Reduce image file size."],
+["PNG to JPG","Convert PNG images to JPG."]
+]},
+ai:{
+title:"AI Tools",
+description:"Work smarter with document AI.",
+tools:[
+["AI Summarizer","Summarize documents."],
+["AI Translator","Translate document text."],
+["AI Document Assistant","Understand your documents."]
+]}
+};
+
+let currentCategory="pdf";
+let currentTool="Merge PDF";
+let previousPage="category";
+
+function hidePages(){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+}
+
+function showHome(){
+hidePages();
+document.getElementById("home").classList.add("active");
+window.scrollTo(0,0);
+}
+
+function showCategory(key){
+if(key==="pricing"){
+hidePages();
+document.getElementById("pricing").classList.add("active");
+window.scrollTo(0,0);
+return;
+}
+const cat=categories[key];
+if(!cat)return;
+currentCategory=key;
+document.getElementById("categoryTitle").textContent=cat.title;
+document.getElementById("categoryDescription").textContent=cat.description;
+const grid=document.getElementById("toolGrid");
+grid.innerHTML="";
+cat.tools.forEach(item=>{
+const card=document.createElement("div");
+card.className="tool";
+const heading=document.createElement("h3");
+heading.textContent=item[0];
+const desc=document.createElement("p");
+desc.textContent=item[1];
+card.append(heading,desc);
+card.onclick=()=>openTool(item[0],item[1]);
+grid.appendChild(card);
+});
+hidePages();
+document.getElementById("category").classList.add("active");
+window.scrollTo(0,0);
+}
+
+function openTool(name,description){
+currentTool=name;
+previousPage="category";
+document.getElementById("toolTitle").textContent=name;
+document.getElementById("toolDescription").textContent=description;
+document.getElementById("fileInput").value="";
+document.getElementById("result").textContent="";
+document.getElementById("downloadLink").style.display="none";
+const isMerge=name==="Merge PDF";
+document.getElementById("fileInput").accept=isMerge?".pdf":"*/*";
+document.getElementById("fileInput").multiple=isMerge;
+document.getElementById("fileInfo").textContent=isMerge?
+"Select two or more PDF files.":"Select your document to get started.";
+document.getElementById("processButton").textContent=isMerge?"Merge PDF":"Coming Soon";
+document.getElementById("processButton").disabled=!isMerge;
+hidePages();
+document.getElementById("toolPage").classList.add("active");
+window.scrollTo(0,0);
+}
+
+function goBack(){
+showCategory(currentCategory);
+}
+
+document.getElementById("fileInput").addEventListener("change",function(){
+const files=this.files;
+document.getElementById("fileInfo").textContent=
+files.length ? files.length+" file(s) selected" : "No files selected";
+});
+
+async function processTool(){
+if(currentTool!=="Merge PDF"){
+return;
+}
+const files=document.getElementById("fileInput").files;
+const result=document.getElementById("result");
+const link=document.getElementById("downloadLink");
+link.style.display="none";
+
+if(files.length<2){
+result.textContent="Please select at least 2 PDF files.";
+return;
+}
+if(!window.PDFLib){
+result.textContent="PDF service unavailable. Please refresh and try again.";
+return;
+}
+try{
+result.textContent="Merging your PDF files...";
+const {PDFDocument}=PDFLib;
+const merged=await PDFDocument.create();
+
+for(const file of files){
+if(file.type!=="application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
+throw new Error("Please select PDF files only.");
+}
+const bytes=await file.arrayBuffer();
+const source=await PDFDocument.load(bytes);
+const pages=await merged.copyPages(source,source.getPageIndices());
+pages.forEach(page=>merged.addPage(page));
+}
+const output=await merged.save();
+const blob=new Blob([output],{type:"application/pdf"});
+const url=URL.createObjectURL(blob);
+link.href=url;
+link.style.display="inline-block";
+result.textContent="Success! Your PDFs have been merged.";
+}catch(error){
+result.textContent="Unable to merge: "+error.message;
+}
+}
+</script>
 </body>
 </html>
